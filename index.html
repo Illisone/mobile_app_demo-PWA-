@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>DemoApp | Мобильное приложение</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+<base target="_blank">
+</head>
+<body>
+    <div class="app" id="app">
+        <div class="header" id="appHeader">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-mobile-alt"></i>
+                    <span>DemoApp</span>
+                </div>
+                <div class="header-actions" id="headerActions">
+                    <!-- Динамически меняется -->
+                </div>
+            </div>
+            <p class="tagline">Ознакомительная версия</p>
+        </div>
+
+        <div class="content" id="content"></div>
+
+        <div class="tabbar" id="tabbar">
+            <div class="tab-item active" data-tab="feed">
+                <i class="fas fa-newspaper"></i>
+                <span>Лента</span>
+            </div>
+            <div class="tab-item" data-tab="catalog">
+                <i class="fas fa-store"></i>
+                <span>Каталог</span>
+            </div>
+            <div class="tab-item" data-tab="chat">
+                <i class="fas fa-comments"></i>
+                <span>Чат</span>
+                <span class="chat-badge" id="chatBadge"></span>
+            </div>
+            <div class="tab-item" data-tab="profile">
+                <i class="fas fa-user"></i>
+                <span>Профиль</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модалка товара -->
+    <div class="modal" id="productModal">
+        <div class="modal-content product-modal">
+            <div class="modal-header">
+                <h3 id="modalTitle"></h3>
+                <i class="fas fa-times" id="closeModal"></i>
+            </div>
+            <div class="modal-body-scroll">
+                <img id="modalImage" class="modal-image" src="" alt="">
+                <div class="modal-desc" id="modalDesc"></div>
+                <div class="modal-spec" id="modalSpec"></div>
+                <div class="modal-price" id="modalPrice"></div>
+            </div>
+            <div class="modal-footer">
+                <button class="buy-btn" id="orderBtn"><i class="fas fa-shopping-cart"></i> Заказать</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Панель выбора реакций -->
+    <div class="reaction-picker" id="reactionPicker" style="display: none;">
+        <span class="reaction-option" data-reaction="👍">👍</span>
+        <span class="reaction-option" data-reaction="❤️">❤️</span>
+        <span class="reaction-option" data-reaction="😂">😂</span>
+        <span class="reaction-option" data-reaction="😮">😮</span>
+        <span class="reaction-option" data-reaction="😢">😢</span>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
