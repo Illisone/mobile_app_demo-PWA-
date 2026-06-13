@@ -1,5 +1,29 @@
+// ========== SVG АВАТАРКИ (генерируем на лету) ==========
+function getAvatarSVG(text, color1, color2) {
+    const colors = [
+        ['#007aff','#5856d6'],
+        ['#ff3b30','#ff9500'],
+        ['#34c759','#30d158'],
+        ['#ff9500','#ffcc00'],
+        ['#af52de','#bf5af2'],
+        ['#5856d6','#a2845e'],
+        ['#ff2d55','#ff6482'],
+        ['#5ac8fa','#64d2ff']
+    ];
+    const c = colors[Math.abs(text.charCodeAt(0)) % colors.length];
+    return `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200"><defs><linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="${c[0]}"/><stop offset="100%" stop-color="${c[1]}"/></linearGradient></defs><rect width="200" height="200" fill="url(#g)" rx="100"/><text x="100" y="125" font-family="-apple-system,BlinkMacSystemFont,sans-serif" font-size="90" font-weight="700" fill="white" text-anchor="middle">${text}</text></svg>`)}`;
+}
+
+function getProductSVG(name, color) {
+    return `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400"><rect width="400" height="400" fill="${color}" rx="24"/><text x="200" y="180" font-family="-apple-system,BlinkMacSystemFont,sans-serif" font-size="32" font-weight="600" fill="white" text-anchor="middle" opacity="0.9">${name}</text><text x="200" y="230" font-family="-apple-system,BlinkMacSystemFont,sans-serif" font-size="18" fill="white" text-anchor="middle" opacity="0.6">DemoApp</text><circle cx="200" cy="280" r="40" fill="white" opacity="0.15"/><text x="200" y="295" font-family="-apple-system,BlinkMacSystemFont,sans-serif" font-size="36" fill="white" text-anchor="middle">📦</text></svg>`)}`;
+}
+
+function getPostSVG(emoji, color) {
+    return `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400"><rect width="600" height="400" fill="${color}"/><text x="300" y="220" font-family="-apple-system,BlinkMacSystemFont,sans-serif" font-size="120" text-anchor="middle">${emoji}</text><text x="300" y="320" font-family="-apple-system,BlinkMacSystemFont,sans-serif" font-size="20" fill="white" text-anchor="middle" opacity="0.7">DemoApp</text></svg>`)}`;
+}
+
 // ========== ПОЛЬЗОВАТЕЛЬ ==========
-let currentUser = { id: 1001, name: "Алексей", avatar: "А" };
+let currentUser = { id: 1001, name: "Алексей", avatar: "А", avatarUrl: getAvatarSVG("А", '#007aff', '#5856d6') };
 
 // ========== ПОСТЫ ==========
 let posts = [
@@ -7,40 +31,43 @@ let posts = [
         id: 1,
         community: "DemoApp",
         avatar: "DA",
+        avatarUrl: getAvatarSVG("DA", '#007aff', '#5856d6'),
         time: "2 часа назад",
         text: "🎉 Открытие нового филиала! Ждем вас по адресу: ул. Примерная, 15. Первым 50 посетителям скидка 30%!",
-        image: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&h=400&fit=crop",
+        image: getPostSVG("🎉", "#007aff"),
         likes: 45,
         liked: false,
         comments: [
-            { id: 1, user: "Дмитрий", text: "Поздравляю!", time: "1 час назад", replies: [], reaction: null },
-            { id: 2, user: "Анна", text: "Обязательно зайду", time: "30 мин назад", replies: [], reaction: null }
+            { id: 1, user: "Дмитрий", avatarUrl: getAvatarSVG("Д", '#ff3b30', '#ff9500'), text: "Поздравляю!", time: "1 час назад", replies: [], reaction: null },
+            { id: 2, user: "Анна", avatarUrl: getAvatarSVG("А", '#34c759', '#30d158'), text: "Обязательно зайду", time: "30 мин назад", replies: [], reaction: null }
         ]
     },
     {
         id: 2,
         community: "DemoApp",
         avatar: "DA",
+        avatarUrl: getAvatarSVG("DA", '#007aff', '#5856d6'),
         time: "вчера",
         text: "🔥 Супер-акция! Весь каталог со скидкой до 50%. Успейте купить по выгодной цене!",
-        image: "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=600&h=400&fit=crop",
+        image: getPostSVG("🔥", "#ff3b30"),
         likes: 28,
         liked: false,
         comments: [
-            { id: 3, user: "Максим", text: "Отличные цены!", time: "вчера", replies: [], reaction: null }
+            { id: 3, user: "Максим", avatarUrl: getAvatarSVG("М", '#af52de', '#bf5af2'), text: "Отличные цены!", time: "вчера", replies: [], reaction: null }
         ]
     },
     {
         id: 3,
         community: "DemoApp",
         avatar: "DA",
+        avatarUrl: getAvatarSVG("DA", '#007aff', '#5856d6'),
         time: "3 дня назад",
         text: "⭐ Нам 2 года! Спасибо всем клиентам за доверие. Устраиваем розыгрыш призов!",
-        image: "https://images.unsplash.com/photo-1530103862676-de8c9debad1e?w=600&h=400&fit=crop",
+        image: getPostSVG("⭐", "#ff9500"),
         likes: 67,
         liked: false,
         comments: [
-            { id: 4, user: "Елена", text: "С днем рождения!", time: "2 дня назад", replies: [], reaction: null }
+            { id: 4, user: "Елена", avatarUrl: getAvatarSVG("Е", '#ff2d55', '#ff6482'), text: "С днем рождения!", time: "2 дня назад", replies: [], reaction: null }
         ]
     }
 ];
@@ -49,18 +76,18 @@ let nextCommentId = 5;
 
 // ========== ТОВАРЫ ==========
 const products = [
-    { id: 1, name: "MacBook Pro", price: "199 990 ₽", oldPrice: "249 990 ₽", spec: "16GB/512GB", desc: "Мощнейший ноутбук для работы и творчества. Батарея до 22 часов.", image: "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=400&h=400&fit=crop", sale: true },
-    { id: 2, name: "iPhone 16 Pro", price: "129 990 ₽", oldPrice: "149 990 ₽", spec: "256GB", desc: "Флагманский смартфон с лучшей камерой. Титан, A18 чип.", image: "https://images.unsplash.com/photo-1696446701796-da61225697cc?w=400&h=400&fit=crop", sale: true },
-    { id: 3, name: "AirPods Pro", price: "29 990 ₽", oldPrice: null, spec: "Active Noise Cancelling", desc: "Лучшие наушники с шумоподавлением. Батарея 30 часов.", image: "https://images.unsplash.com/photo-1603351154351-5cfb3d04ef30?w=400&h=400&fit=crop", sale: false },
-    { id: 4, name: "iPad Air", price: "79 990 ₽", oldPrice: "89 990 ₽", spec: "11 дюймов", desc: "Планшет для творчества и работы. Поддержка Apple Pencil.", image: "https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=400&h=400&fit=crop", sale: true }
+    { id: 1, name: "MacBook Pro", price: "199 990 ₽", oldPrice: "249 990 ₽", spec: "16GB/512GB", desc: "Мощнейший ноутбук для работы и творчества. Батарея до 22 часов.", image: getProductSVG("MacBook", "#1c1c1e"), sale: true },
+    { id: 2, name: "iPhone 16 Pro", price: "129 990 ₽", oldPrice: "149 990 ₽", spec: "256GB", desc: "Флагманский смартфон с лучшей камерой. Титан, A18 чип.", image: getProductSVG("iPhone", "#3a3a3c"), sale: true },
+    { id: 3, name: "AirPods Pro", price: "29 990 ₽", oldPrice: null, spec: "Active Noise Cancelling", desc: "Лучшие наушники с шумоподавлением. Батарея 30 часов.", image: getProductSVG("AirPods", "#f2f2f7"), sale: false },
+    { id: 4, name: "iPad Air", price: "79 990 ₽", oldPrice: "89 990 ₽", spec: "11 дюймов", desc: "Планшет для творчества и работы. Поддержка Apple Pencil.", image: getProductSVG("iPad", "#5856d6"), sale: true }
 ];
 
 // ========== ОБЩИЙ ЧАТ ==========
 let chatMessages = [
-    { id: 1, name: "Алексей", avatar: "А", text: "Всем привет! Как у вас дела?", time: "10:30", isAdmin: false, reactions: [], replyTo: null },
-    { id: 2, name: "Мария", avatar: "М", text: "Привет! Отлично, осваиваю приложение)", time: "10:32", isAdmin: false, reactions: [], replyTo: null },
-    { id: 3, name: "Дмитрий", avatar: "Д", text: "Тоже здесь, всё нравится", time: "10:35", isAdmin: false, reactions: [], replyTo: null },
-    { id: 4, name: "Администратор", avatar: "A", text: "Рады всех видеть! Задавайте вопросы", time: "10:40", isAdmin: true, reactions: [], replyTo: null }
+    { id: 1, name: "Алексей", avatar: "А", avatarUrl: getAvatarSVG("А", '#007aff', '#5856d6'), text: "Всем привет! Как у вас дела?", time: "10:30", isAdmin: false, reactions: [], replyTo: null },
+    { id: 2, name: "Мария", avatar: "М", avatarUrl: getAvatarSVG("М", '#af52de', '#bf5af2'), text: "Привет! Отлично, осваиваю приложение)", time: "10:32", isAdmin: false, reactions: [], replyTo: null },
+    { id: 3, name: "Дмитрий", avatar: "Д", avatarUrl: getAvatarSVG("Д", '#ff3b30', '#ff9500'), text: "Тоже здесь, всё нравится", time: "10:35", isAdmin: false, reactions: [], replyTo: null },
+    { id: 4, name: "Администратор", avatar: "A", avatarUrl: getAvatarSVG("A", '#007aff', '#5856d6'), text: "Рады всех видеть! Задавайте вопросы", time: "10:40", isAdmin: true, reactions: [], replyTo: null }
 ];
 
 let nextChatId = 5;
@@ -69,11 +96,11 @@ let nextChatId = 5;
 let privateChats = {};
 
 const contacts = [
-    { id: 2001, name: "Мария", avatar: "М", status: "онлайн" },
-    { id: 2002, name: "Дмитрий", avatar: "Д", status: "онлайн" },
-    { id: 2003, name: "Анна", avatar: "А", status: "была 5 мин назад" },
-    { id: 2004, name: "Елена", avatar: "Е", status: "онлайн" },
-    { id: 2005, name: "Сергей", avatar: "С", status: "был час назад" }
+    { id: 2001, name: "Мария", avatar: "М", avatarUrl: getAvatarSVG("М", '#af52de', '#bf5af2'), status: "онлайн" },
+    { id: 2002, name: "Дмитрий", avatar: "Д", avatarUrl: getAvatarSVG("Д", '#ff3b30', '#ff9500'), status: "онлайн" },
+    { id: 2003, name: "Анна", avatar: "А", avatarUrl: getAvatarSVG("А", '#34c759', '#30d158'), status: "была 5 мин назад" },
+    { id: 2004, name: "Елена", avatar: "Е", avatarUrl: getAvatarSVG("Е", '#ff2d55', '#ff6482'), status: "онлайн" },
+    { id: 2005, name: "Сергей", avatar: "С", avatarUrl: getAvatarSVG("С", '#5ac8fa', '#64d2ff'), status: "был час назад" }
 ];
 
 // ========== НАСТРОЙКИ ==========
@@ -114,13 +141,13 @@ function renderFeed() {
         html += `
             <div class="post-card">
                 <div class="post-header">
-                    <div class="post-avatar">${post.avatar}</div>
+                    <img class="post-avatar-img" src="${post.avatarUrl}" alt="">
                     <div>
                         <div class="post-community">${post.community}</div>
                         <div class="post-time">${post.time}</div>
                     </div>
                 </div>
-                <img class="post-image" src="${post.image}" onerror="this.src='https://via.placeholder.com/600x400/e9e9ef/8e8e93?text=DemoApp'">
+                <img class="post-image" src="${post.image}" alt="">
                 <div class="post-text">${post.text}</div>
                 <div class="post-stats">
                     <span class="like-post" data-id="${post.id}"><i class="${likeIcon} fa-heart"></i> <span id="likes-${post.id}">${post.likes}</span></span>
@@ -134,14 +161,17 @@ function renderFeed() {
             html += `
                 <div class="comment-item" data-comment-id="${c.id}">
                     <div class="comment-header">
-                        <span class="comment-user">${c.user}</span>
-                        <span class="comment-time">${c.time}</span>
+                        <img class="comment-avatar-img" src="${c.avatarUrl || getAvatarSVG(c.user[0], '#007aff', '#5856d6')}" alt="">
+                        <div class="comment-meta">
+                            <span class="comment-user">${c.user}</span>
+                            <span class="comment-time">${c.time}</span>
+                        </div>
                     </div>
                     <div class="comment-text">${c.text}</div>
                     ${c.reaction ? `<div class="comment-reaction">${c.reaction}</div>` : ''}
                     <div class="comment-actions">
-                        <button class="comment-reply-btn" data-post="${post.id}" data-comment="${c.id}" data-user="${c.user}"><i class="fas fa-reply"></i> Ответить</button>
-                        <button class="comment-react-btn" data-post="${post.id}" data-comment="${c.id}"><i class="far fa-smile"></i></button>
+                        <span class="comment-action-link" data-post="${post.id}" data-comment="${c.id}" data-user="${c.user}"><i class="fas fa-reply"></i> Ответить</span>
+                        <span class="comment-action-link comment-react-btn" data-post="${post.id}" data-comment="${c.id}"><i class="far fa-smile"></i></span>
                     </div>
             `;
             if (c.replies && c.replies.length) {
@@ -160,7 +190,7 @@ function renderFeed() {
                         </div>
                         <div class="comment-input-row">
                             <input type="text" class="comment-input" placeholder="Написать комментарий..." id="comment-input-${post.id}">
-                            <button class="comment-send" data-id="${post.id}">Отправить</button>
+                            <button class="comment-send" data-id="${post.id}"><i class="fas fa-paper-plane"></i></button>
                         </div>
                     </div>
                 </div>
@@ -178,7 +208,7 @@ function renderCatalog() {
             <div class="product-card ${p.sale ? 'sale' : ''}" data-id="${p.id}">
                 ${p.sale ? '<div class="sale-tag"><i class="fas fa-tag"></i> Скидка</div>' : ''}
                 <div class="product-content">
-                    <img class="product-img" src="${p.image}" onerror="this.src='https://via.placeholder.com/90x90/e9e9ef/8e8e93?text=Product'">
+                    <img class="product-img" src="${p.image}" alt="${p.name}">
                     <div class="product-info">
                         <div class="product-name">${p.name}</div>
                         <div class="product-price">${p.price} ${p.oldPrice ? `<span class="product-price-old">${p.oldPrice}</span>` : ''}</div>
@@ -198,9 +228,7 @@ function renderChat() {
         <div class="chat-container">
             <div class="chat-header-bar">
                 <h2 style="font-size:20px; margin:0;"><i class="fas fa-comments" style="color:#007aff;"></i> Общий чат</h2>
-                <div class="chat-header-actions">
-                    <button class="chat-contacts-btn" id="contactsBtn"><i class="fas fa-user-friends"></i> Контакты</button>
-                </div>
+                <button class="chat-contacts-btn" id="contactsBtn"><i class="fas fa-user-friends"></i></button>
             </div>
             <p style="font-size:12px; color:#8e8e93; margin:0 0 12px 0;">Нажмите на аватар для личного сообщения</p>
             <div class="chat-messages-area" id="chatMessagesArea">
@@ -222,7 +250,7 @@ function renderChat() {
 
         html += `
             <div class="chat-message" data-msg-id="${m.id}">
-                <div class="chat-avatar" style="background: ${m.isAdmin ? '#007aff' : '#5856d6'};" data-name="${m.name}" data-avatar="${m.avatar}">${m.avatar}</div>
+                <img class="chat-avatar-img" src="${m.avatarUrl}" data-name="${m.name}" data-avatar="${m.avatar}" alt="">
                 <div class="chat-bubble">
                     <div class="chat-name">${m.name} ${m.isAdmin ? '<i class="fas fa-check-circle" style="color:#007aff;"></i>' : ''}</div>
                     ${replyHtml}
@@ -255,7 +283,7 @@ function renderChat() {
     return html;
 }
 
-// ========== РЕНДЕР ЛИЧНОГО ЧАТА (как в Telegram) ==========
+// ========== РЕНДЕР ЛИЧНОГО ЧАТА ==========
 function renderPrivateChat(userId) {
     const chat = privateChats[userId];
     if (!chat) return '';
@@ -266,12 +294,10 @@ function renderPrivateChat(userId) {
         <div class="private-chat-screen">
             <div class="private-chat-header">
                 <button class="private-back-btn" id="privateBackBtn"><i class="fas fa-arrow-left"></i></button>
-                <div class="private-chat-user">
-                    <div class="private-chat-avatar" style="background: #5856d6;">${contact.avatar}</div>
-                    <div class="private-chat-info">
-                        <div class="private-chat-name">${contact.name}</div>
-                        <div class="private-chat-status">${contact.status || 'онлайн'}</div>
-                    </div>
+                <img class="private-chat-avatar-img" src="${contact.avatarUrl}" alt="">
+                <div class="private-chat-info">
+                    <div class="private-chat-name">${contact.name}</div>
+                    <div class="private-chat-status">${contact.status || 'онлайн'}</div>
                 </div>
             </div>
             <div class="private-chat-messages" id="privateChatMessages">
@@ -313,7 +339,7 @@ function renderContacts() {
         const lastMsg = privateChats[contact.id]?.messages?.slice(-1)[0];
         html += `
             <div class="contact-item" data-id="${contact.id}" data-name="${contact.name}" data-avatar="${contact.avatar}">
-                <div class="contact-avatar" style="background: #5856d6;">${contact.avatar}</div>
+                <img class="contact-avatar-img" src="${contact.avatarUrl}" alt="">
                 <div class="contact-info">
                     <div class="contact-name">${contact.name}</div>
                     <div class="contact-status">${contact.status}</div>
@@ -328,13 +354,13 @@ function renderContacts() {
     return html;
 }
 
-// ========== РЕНДЕР ПРОФИЛЯ ==========
+// ========== РЕНДЕР ПРОФИЛЯ (с крутыми плюсами) ==========
 function renderProfile() {
     const totalLikes = posts.reduce((s, p) => s + p.likes, 0);
     const totalComments = posts.reduce((s, p) => s + p.comments.length, 0);
     return `
         <div class="profile-header">
-            <div class="profile-avatar"><i class="fas fa-user"></i></div>
+            <img class="profile-avatar-img" src="${currentUser.avatarUrl}" alt="">
             <div class="profile-name">${currentUser.name}</div>
             <div class="profile-id">ID: ${currentUser.id}</div>
         </div>
@@ -349,19 +375,62 @@ function renderProfile() {
             <div class="setting-row"><div class="setting-left"><i class="fas fa-bell"></i><span>Push-уведомления</span></div><div class="toggle-switch active" id="pushToggle"></div></div>
             <div class="setting-row"><div class="setting-left"><i class="fas fa-comment-dots"></i><span>Уведомления чата</span></div><div class="toggle-switch active" id="chatNotificationsToggle"></div></div>
         </div>
-        <div class="business-card">
-            <h4><i class="fas fa-rocket"></i> Почему DemoApp?</h4>
-            <p><i class="fas fa-check-circle" style="color:#007aff;"></i> <strong>Единая экосистема</strong> — лента, чат, каталог и личные сообщения в одном приложении</p>
-            <p><i class="fas fa-check-circle" style="color:#007aff;"></i> <strong>Экономия бюджета</strong> — разработка под iOS и Android из одного кода (в 3-5 раз дешевле нативного)</p>
-            <p><i class="fas fa-check-circle" style="color:#007aff;"></i> <strong>Быстрые обновления</strong> — публикация без ожидания модерации магазинов</p>
-            <p><i class="fas fa-check-circle" style="color:#007aff;"></i> <strong>Push-уведомления</strong> — повышают возврат клиентов на 40%</p>
-            <p><i class="fas fa-check-circle" style="color:#007aff;"></i> <strong>Вовлекающий функционал</strong> — лайки, комментарии, реакции, личные чаты</p>
-            <p><i class="fas fa-check-circle" style="color:#007aff;"></i> <strong>Готовое решение</strong> — можно запустить через 2-3 недели</p>
-            <div class="price-tag">
-                <strong style="font-size:18px;">от 70 000 ₽</strong><br>
-                <span style="font-size:12px;">Срок разработки: 2-3 недели</span><br>
-                <span style="font-size:12px;">iOS + Android</span><br>
-                <span style="font-size:12px;">Поддержка 24/7</span>
+
+        <div class="features-card">
+            <div class="features-header">
+                <i class="fas fa-rocket"></i>
+                <span>Почему DemoApp?</span>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon"><i class="fas fa-globe"></i></div>
+                <div class="feature-text">
+                    <div class="feature-title">Единая экосистема</div>
+                    <div class="feature-desc">Лента, чат, каталог и личные сообщения в одном приложении</div>
+                </div>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon"><i class="fas fa-coins"></i></div>
+                <div class="feature-text">
+                    <div class="feature-title">Экономия бюджета</div>
+                    <div class="feature-desc">Разработка под iOS и Android из одного кода. В 3-5 раз дешевле нативного</div>
+                </div>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon"><i class="fas fa-bolt"></i></div>
+                <div class="feature-text">
+                    <div class="feature-title">Быстрые обновления</div>
+                    <div class="feature-desc">Публикация без ожидания модерации магазинов приложений</div>
+                </div>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon"><i class="fas fa-bell"></i></div>
+                <div class="feature-text">
+                    <div class="feature-title">Push-уведомления</div>
+                    <div class="feature-desc">Повышают возврат клиентов на 40% и удержание аудитории</div>
+                </div>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon"><i class="fas fa-heart"></i></div>
+                <div class="feature-text">
+                    <div class="feature-title">Вовлекающий функционал</div>
+                    <div class="feature-desc">Лайки, комментарии, реакции, личные чаты и ответы</div>
+                </div>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon"><i class="fas fa-rocket"></i></div>
+                <div class="feature-text">
+                    <div class="feature-title">Готовое решение</div>
+                    <div class="feature-desc">Можно запустить через 2-3 недели с полной поддержкой 24/7</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="price-card">
+            <div class="price-amount">от 70 000 ₽</div>
+            <div class="price-details">
+                <span><i class="fas fa-clock"></i> 2-3 недели</span>
+                <span><i class="fas fa-mobile-alt"></i> iOS + Android</span>
+                <span><i class="fas fa-headset"></i> 24/7</span>
             </div>
         </div>
     `;
@@ -384,7 +453,7 @@ function toggleComments(postId) {
     document.getElementById(`comments-${postId}`).classList.toggle('show');
 }
 
-// ========== КОММЕНТАРИИ (с реплаем как в чате) ==========
+// ========== КОММЕНТАРИИ ==========
 let commentReplyTarget = null;
 
 function sendComment(postId) {
@@ -395,7 +464,6 @@ function sendComment(postId) {
     const post = posts.find(p => p.id === postId);
 
     if (commentReplyTarget && commentReplyTarget.postId === postId) {
-        // Это ответ на комментарий
         const comment = post.comments.find(c => c.id === commentReplyTarget.commentId);
         if (comment) {
             if (!comment.replies) comment.replies = [];
@@ -405,8 +473,7 @@ function sendComment(postId) {
         }
         clearCommentReply(postId);
     } else {
-        // Обычный комментарий
-        const newComment = { id: nextCommentId++, user: currentUser.name, text: text, time: "сейчас", replies: [], reaction: null };
+        const newComment = { id: nextCommentId++, user: currentUser.name, avatarUrl: currentUser.avatarUrl, text: text, time: "сейчас", replies: [], reaction: null };
         post.comments.push(newComment);
         refreshComments(postId);
     }
@@ -448,12 +515,18 @@ function refreshComments(postId) {
     for (let c of post.comments) {
         commentsHtml += `
             <div class="comment-item" data-comment-id="${c.id}">
-                <div class="comment-header"><span class="comment-user">${c.user}</span><span class="comment-time">${c.time}</span></div>
+                <div class="comment-header">
+                    <img class="comment-avatar-img" src="${c.avatarUrl || getAvatarSVG(c.user[0], '#007aff', '#5856d6')}" alt="">
+                    <div class="comment-meta">
+                        <span class="comment-user">${c.user}</span>
+                        <span class="comment-time">${c.time}</span>
+                    </div>
+                </div>
                 <div class="comment-text">${c.text}</div>
                 ${c.reaction ? `<div class="comment-reaction">${c.reaction}</div>` : ''}
                 <div class="comment-actions">
-                    <button class="comment-reply-btn" data-post="${postId}" data-comment="${c.id}" data-user="${c.user}"><i class="fas fa-reply"></i> Ответить</button>
-                    <button class="comment-react-btn" data-post="${postId}" data-comment="${c.id}"><i class="far fa-smile"></i></button>
+                    <span class="comment-action-link" data-post="${postId}" data-comment="${c.id}" data-user="${c.user}"><i class="fas fa-reply"></i> Ответить</span>
+                    <span class="comment-action-link comment-react-btn" data-post="${postId}" data-comment="${c.id}"><i class="far fa-smile"></i></span>
                 </div>
         `;
         if (c.replies && c.replies.length) {
@@ -471,7 +544,7 @@ function refreshComments(postId) {
             </div>
             <div class="comment-input-row">
                 <input type="text" class="comment-input" placeholder="Написать комментарий..." id="comment-input-${postId}">
-                <button class="comment-send" data-id="${postId}">Отправить</button>
+                <button class="comment-send" data-id="${postId}"><i class="fas fa-paper-plane"></i></button>
             </div>
         </div>
     `;
@@ -497,6 +570,7 @@ function sendChatMessage() {
         id: nextChatId++,
         name: currentUser.name,
         avatar: currentUser.avatar,
+        avatarUrl: currentUser.avatarUrl,
         text: text,
         time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
         isAdmin: false,
@@ -513,7 +587,7 @@ function sendChatMessage() {
 
     const newHtml = `
         <div class="chat-message" data-msg-id="${newMsg.id}">
-            <div class="chat-avatar" style="background: #5856d6;" data-name="${newMsg.name}" data-avatar="${newMsg.avatar}">${newMsg.avatar}</div>
+            <img class="chat-avatar-img" src="${newMsg.avatarUrl}" data-name="${newMsg.name}" data-avatar="${newMsg.avatar}" alt="">
             <div class="chat-bubble">
                 <div class="chat-name">${newMsg.name}</div>
                 ${replyHtml}
@@ -539,6 +613,7 @@ function sendChatMessage() {
             id: nextChatId++,
             name: "Администратор",
             avatar: "A",
+            avatarUrl: getAvatarSVG("A", '#007aff', '#5856d6'),
             text: "Спасибо за сообщение!",
             time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
             isAdmin: true,
@@ -548,7 +623,7 @@ function sendChatMessage() {
         chatMessages.push(reply);
         const replyHtmlBlock = `
             <div class="chat-message" data-msg-id="${reply.id}">
-                <div class="chat-avatar" style="background: #007aff;" data-name="Администратор" data-avatar="A">A</div>
+                <img class="chat-avatar-img" src="${reply.avatarUrl}" data-name="Администратор" data-avatar="A" alt="">
                 <div class="chat-bubble">
                     <div class="chat-name">Администратор <i class="fas fa-check-circle" style="color:#007aff;"></i></div>
                     <div class="chat-text">${reply.text}</div>
@@ -605,24 +680,23 @@ function clearReplyPreview() {
     if (bar) bar.style.display = 'none';
 }
 
-// ========== ЛИЧНЫЕ СООБЩЕНИЯ (как в Telegram) ==========
+// ========== ЛИЧНЫЕ СООБЩЕНИЯ ==========
 function openPrivateChat(userId, userName, userAvatar) {
     if (!privateChats[userId]) {
-        privateChats[userId] = { user: { id: userId, name: userName, avatar: userAvatar }, messages: [] };
+        const contact = contacts.find(c => c.id === userId);
+        privateChats[userId] = { user: { id: userId, name: userName, avatar: userAvatar, avatarUrl: contact?.avatarUrl || getAvatarSVG(userAvatar, '#007aff', '#5856d6') }, messages: [] };
     }
 
     currentPrivateUserId = userId;
     const content = document.getElementById('content');
     content.innerHTML = renderPrivateChat(userId);
 
-    // Скрываем таббар в личке
     document.getElementById('tabbar').style.display = 'none';
     document.getElementById('appHeader').style.display = 'none';
 
     const container = document.getElementById('privateChatMessages');
     container.scrollTop = container.scrollHeight;
 
-    // Привязываем события
     document.getElementById('privateBackBtn').onclick = () => {
         if (activeTab === 'chat') {
             loadTab('chat');
@@ -644,7 +718,7 @@ function sendPrivateMessage(userId) {
     if (!text) return;
 
     if (!privateChats[userId]) {
-        privateChats[userId] = { user: { id: userId, name: 'Пользователь', avatar: 'П' }, messages: [] };
+        privateChats[userId] = { user: { id: userId, name: 'Пользователь', avatar: 'П', avatarUrl: getAvatarSVG('П', '#007aff', '#5856d6') }, messages: [] };
     }
 
     const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
@@ -678,7 +752,6 @@ function showContacts() {
     const content = document.getElementById('content');
     content.innerHTML = renderContacts();
 
-    // Скрываем таббар на экране контактов
     document.getElementById('tabbar').style.display = 'none';
     document.getElementById('appHeader').style.display = 'none';
 
@@ -698,7 +771,7 @@ function showProductModal(id) {
     const p = products.find(x => x.id === id);
     if (!p) return;
     document.getElementById('modalTitle').textContent = p.name;
-    document.getElementById('modalImage').src = p.image;
+    document.getElementById('modalImageWrap').innerHTML = `<img class="modal-image" src="${p.image}" alt="${p.name}">`;
     document.getElementById('modalDesc').textContent = p.desc;
     document.getElementById('modalSpec').innerHTML = `<i class="fas fa-microchip"></i> ${p.spec}`;
     document.getElementById('modalPrice').innerHTML = `${p.price} ${p.oldPrice ? `<span style="font-size:14px; text-decoration:line-through; color:#8e8e93;">${p.oldPrice}</span>` : ''}`;
@@ -748,33 +821,32 @@ function attachFeedEvents() {
 }
 
 function attachCommentEvents() {
-    document.querySelectorAll('.comment-reply-btn').forEach(btn => {
-        btn.onclick = () => replyToComment(parseInt(btn.dataset.post), parseInt(btn.dataset.comment), btn.dataset.user);
-    });
-    document.querySelectorAll('.comment-react-btn').forEach(btn => {
-        btn.onclick = (e) => {
-            e.stopPropagation();
-            const picker = document.getElementById('reactionPicker');
-            picker.style.display = 'flex';
-            const handler = (event) => {
-                const reaction = event.target.dataset.reaction;
-                if (reaction) {
-                    addCommentReaction(parseInt(btn.dataset.post), parseInt(btn.dataset.comment), reaction);
-                }
-                picker.style.display = 'none';
-                document.removeEventListener('click', handler);
+    document.querySelectorAll('.comment-action-link').forEach(link => {
+        if (link.classList.contains('comment-react-btn')) {
+            link.onclick = (e) => {
+                e.stopPropagation();
+                const picker = document.getElementById('reactionPicker');
+                picker.style.display = 'flex';
+                const handler = (event) => {
+                    const reaction = event.target.dataset.reaction;
+                    if (reaction) {
+                        addCommentReaction(parseInt(link.dataset.post), parseInt(link.dataset.comment), reaction);
+                    }
+                    picker.style.display = 'none';
+                    document.removeEventListener('click', handler);
+                };
+                setTimeout(() => document.addEventListener('click', handler), 10);
             };
-            setTimeout(() => document.addEventListener('click', handler), 10);
-        };
+        } else {
+            link.onclick = () => replyToComment(parseInt(link.dataset.post), parseInt(link.dataset.comment), link.dataset.user);
+        }
     });
-    // Отмена реплая в комментариях
     document.querySelectorAll('[id^="comment-cancel-reply-"]').forEach(btn => {
         btn.onclick = () => {
             const postId = parseInt(btn.id.replace('comment-cancel-reply-', ''));
             clearCommentReply(postId);
         };
     });
-    // Enter в комментариях
     document.querySelectorAll('.comment-input').forEach(input => {
         input.onkeypress = (e) => {
             if (e.key === 'Enter') {
@@ -797,11 +869,10 @@ function attachChatEvents() {
     if (chatInput) chatInput.onkeypress = (e) => { if (e.key === 'Enter') sendChatMessage(); };
     if (cancelReply) cancelReply.onclick = () => clearReplyPreview();
 
-    // Контакты в шапке чата
     const contactsBtn = document.getElementById('contactsBtn');
     if (contactsBtn) contactsBtn.onclick = () => showContacts();
 
-    document.querySelectorAll('.chat-avatar').forEach(av => {
+    document.querySelectorAll('.chat-avatar-img').forEach(av => {
         av.onclick = () => {
             const name = av.dataset.name;
             if (name && name !== currentUser.name && name !== 'Администратор') {
@@ -880,34 +951,28 @@ function loadTab(tab) {
     const content = document.getElementById('content');
     const tabbar = document.getElementById('tabbar');
     const header = document.getElementById('appHeader');
-    const headerActions = document.getElementById('headerActions');
 
-    // Всегда показываем таббар и хедер при переключении табов
     tabbar.style.display = 'flex';
     header.style.display = 'block';
 
     if (tab === 'feed') { 
         content.innerHTML = renderFeed(); 
         attachFeedEvents(); 
-        headerActions.innerHTML = '';
     }
     else if (tab === 'catalog') { 
         content.innerHTML = renderCatalog(); 
         attachCatalogEvents(); 
-        headerActions.innerHTML = '';
     }
     else if (tab === 'chat') { 
         content.innerHTML = renderChat(); 
         attachChatEvents(); 
         document.getElementById('chatBadge').style.display = 'none';
-        headerActions.innerHTML = '';
     }
     else if (tab === 'profile') { 
         content.innerHTML = renderProfile(); 
         initTheme(); 
         initPush(); 
         initChatNotif(); 
-        headerActions.innerHTML = '';
     }
 
     document.querySelectorAll('.tab-item').forEach(item => {
